@@ -1,0 +1,33 @@
+plugins {
+    id 'application'
+}
+
+group = 'com.employee'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+
+    // H2 in-memory database
+    implementation 'com.h2database:h2:2.5.252'
+
+    // JUnit 5 testing framework
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.14.1'
+
+    // JUnit Platform launcher
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+application {
+    mainClass = 'com.employee.tasktracker.Main'
+}
+
+test {
+    useJUnitPlatform()
+}
+tasks.named('run', JavaExec) {
+    standardInput = System.in
+}
