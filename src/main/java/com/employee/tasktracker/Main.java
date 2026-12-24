@@ -91,7 +91,7 @@ public class Main {
 
         int taskType = readInteger("Choose task type: ");
 
-        if (taskType != WORK_TASK && taskType != PERSONAL_TASK) {
+        if (!isValidTaskType(taskType)) {
             System.out.println("Invalid task type.");
             return;
         }
@@ -100,6 +100,15 @@ public class Main {
         String description = readText("Enter description: ");
 
         TaskItem task = createTask(taskType, title, description);
+
+        saveTask(task);
+    }
+
+    private boolean isValidTaskType(int taskType) {
+        return taskType == WORK_TASK || taskType == PERSONAL_TASK;
+    }
+
+    private void saveTask(TaskItem task) {
 
         taskManager.addTask(task);
         nextTaskId++;
@@ -171,7 +180,6 @@ public class Main {
     private String readText(String message) {
 
         System.out.print(message);
-
         return scanner.nextLine();
     }
 
