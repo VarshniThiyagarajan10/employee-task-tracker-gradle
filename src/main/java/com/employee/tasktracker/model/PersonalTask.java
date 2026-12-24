@@ -13,12 +13,6 @@ public class PersonalTask extends TaskItem {
 
     @Override
     public String getDisplayDetails() {
-        return String.format(
-                "Type: %s | ID: %d | Title: %s | Status: %s",
-                getTaskType(),
-                getTaskId(),
-                getTitle(),
-                isCompleted() ? "COMPLETED" : "PENDING"
-        );
+        return super.getDisplayDetails();
     }
 }
